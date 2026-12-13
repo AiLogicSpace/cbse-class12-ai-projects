@@ -18,6 +18,7 @@ Run:
 
 import csv
 import random
+import os
 
 random.seed(42)
 
@@ -49,6 +50,7 @@ def generate_row():
 def main():
     header = ["hours_studied", "attendance_percent", "previous_score", "sleep_hours", "exam_score"]
     rows = [generate_row() for _ in range(NUM_STUDENTS)]
+    os.makedirs("data", exist_ok=True)
 
     with open(OUTPUT_PATH, "w", newline="") as f:
         writer = csv.writer(f)
